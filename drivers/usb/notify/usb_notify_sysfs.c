@@ -317,10 +317,14 @@ static ssize_t usb_hw_param_show(struct device *dev,
 #else
 	p_param = get_hw_param(n, USB_CLIENT_SUPER_SPEED_COUNT);
 	if (p_param)
+#ifdef CONFIG_USB_G_ANDROID
 		*p_param += microusb_get_usb310_count();
+#endif
 	p_param = get_hw_param(n, USB_CLIENT_HIGH_SPEED_COUNT);
 	if (p_param)
+#ifdef CONFIG_USB_G_ANDROID
 		*p_param += microusb_get_usb210_count();
+#endif
 #endif
 	for (index = 0; index < USB_CCIC_HW_PARAM_MAX - 1; index++) {
 		p_param = get_hw_param(n, index);
@@ -414,10 +418,14 @@ static ssize_t hw_param_show(struct device *dev,
 #else
 	p_param = get_hw_param(n, USB_CLIENT_SUPER_SPEED_COUNT);
 	if (p_param)
+#ifdef CONFIG_USB_G_ANDROID
 		*p_param += microusb_get_usb310_count();
+#endif
 	p_param = get_hw_param(n, USB_CLIENT_HIGH_SPEED_COUNT);
 	if (p_param)
+#ifdef CONFIG_USB_G_ANDROID
 		*p_param += microusb_get_usb210_count();
+#endif
 #endif
 	for (index = 0; index < USB_CCIC_HW_PARAM_MAX-1; index++) {
 		p_param = get_hw_param(n, index);

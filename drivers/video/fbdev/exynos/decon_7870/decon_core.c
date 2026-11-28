@@ -2422,7 +2422,9 @@ static int decon_prevent_size_mismatch
 	u32 decon_line = 0, dsim_line = 0;
 	u32 decon_hoz = 0, dsim_hoz = 0;
 	u32 need_save = true;
+#ifdef CONFIG_DECON_EVENT_LOG
 	struct disp_ss_size_info info;
+#endif
 
 	if (decon->pdata->psr_mode == DECON_VIDEO_MODE)
 		return 0;
@@ -2441,11 +2443,13 @@ static int decon_prevent_size_mismatch
 
 		if (need_save) {
 			/* TODO: Save a err data */
+#ifdef CONFIG_DECON_EVENT_LOG
 			info.w_in = decon_hoz;
 			info.h_in = decon_line;
 			info.w_out = dsim_hoz;
 			info.h_out = dsim_line;
 			DISP_SS_EVENT_SIZE_ERR_LOG(&decon->sd, &info);
+#endif
 			need_save = false;
 		}
 

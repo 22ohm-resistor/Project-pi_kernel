@@ -24,7 +24,11 @@
 #include <linux/platform_device.h>
 #include <linux/sec_batt.h>
 
+#ifdef CONFIG_VIDEO_EXYNOS_FIMC_IS2
 extern struct class *camera_class;
+#else
+struct class *camera_class;
+#endif
 struct device *flash_dev;
 bool assistive_light = false;
 #ifdef CONFIG_LEDS_SUPPORT_FRONT_FLASH
