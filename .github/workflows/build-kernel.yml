@@ -28,9 +28,9 @@ jobs:
       - name: Configure & Compile Kernel Image
         run: |
           ccache -M 5G
-          make ARCH=arm64 CROSS_COMPILE="ccache aarch64-linux-gnu-" defconfig
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- CC="ccache aarch64-linux-gnu-gcc" defconfig
           make -j$(nproc) ARCH=arm64 \
-            CROSS_COMPILE="ccache aarch64-linux-gnu-" \
+            CROSS_COMPILE=aarch64-linux-gnu- CC="ccache aarch64-linux-gnu-gcc" \
             HOSTCC="gcc -std=gnu89 -fcommon -Wno-implicit-int" \
             KCFLAGS="-pipe" \
             KBUILD_BUILD_TIMESTAMP="ProjectPi" \
