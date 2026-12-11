@@ -1,0 +1,46 @@
+name: Build ProjectPi Kernel
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Project-pi_kernel
+        uses: actions/checkout@v4
+
+      - name: Install ARM64 Cross-Compiler & Build Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu bc bison flex libssl-dev make ccache
+
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: ccache-arm64-${{ github.sha }}
+          restore-keys: |
+            ccache-arm64-
+
+      - name: Configure & Compile Kernel Image
+        run: |
+          ccache -M 5G
+          make ARCH=arm64 CROSS_COMPILE="ccache aarch64-linux-gnu-" defconfig
+          make -j$(nproc) ARCH=arm64 \
+            CROSS_COMPILE="ccache aarch64-linux-gnu-" \
+            HOSTCC="gcc -std=gnu89 -fcommon -Wno-implicit-int" \
+            KCFLAGS="-pipe" \
+            KBUILD_BUILD_TIMESTAMP="ProjectPi" \
+            KBUILD_BUILD_USER="projectpi" \
+            KBUILD_BUILD_HOST="github" \
+            Image
+          ls -lh arch/arm64/boot/Image
+
+      - name: Upload Kernel Image Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProjectPi-Kernel-Image
+          path: arch/arm64/boot/Image
