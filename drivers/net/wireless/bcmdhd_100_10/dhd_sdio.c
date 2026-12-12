@@ -4850,7 +4850,7 @@ dhd_txglom_enable(dhd_pub_t *dhdp, bool enable)
 #endif /* BCMSDIOH_STD */
 
 	if (enable) {
-		rxglom = 1;
+		rxglom = 0;
 		ret = dhd_iovar(dhdp, 0, "bus:rxglom", (char *)&rxglom, sizeof(rxglom), NULL, 0,
 				TRUE);
 		if (ret >= 0)

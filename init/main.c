@@ -1177,9 +1177,3 @@ static noinline void __init kernel_init_freeable(void)
 }
 
 /* Temporary stubs when CONFIG_BATTERY_SAMSUNG is disabled */
-int factory_mode = 0;
-EXPORT_SYMBOL(factory_mode);
-int lpcharge = 0;
-EXPORT_SYMBOL(lpcharge);
-int s2m_acok_notify_call_chain(void) { return 0; }
-EXPORT_SYMBOL(s2m_acok_notify_call_chain);
