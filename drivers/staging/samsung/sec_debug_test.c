@@ -1,3 +1,6 @@
+#ifndef CONFIG_LOCKUP_DETECTOR
+unsigned int softlockup_panic;
+#endif
 /*
  *sec_debug_test.c
  *

@@ -1,4 +1,4 @@
-cmd_net/wireguard/ratelimiter.o := ccache ccache aarch64-none-linux-gnu-gcc -Wp,-MD,net/wireguard/.ratelimiter.o.d -nostdinc -isystem /usr/bin/../lib/gcc/aarch64-none-linux-gnu/9.2.1/include -DCOMPAT_VERSION=3 -DCOMPAT_PATCHLEVEL=18 -DCOMPAT_SUBLEVEL=105 -I./net/wireguard/compat/version -I./arch/arm64/include -Iarch/arm64/include/generated  -Iinclude -I./arch/arm64/include/uapi -Iarch/arm64/include/generated/uapi -I./include/uapi -Iinclude/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -w -fno-strict-aliasing -fno-common -Wno-format-security -std=gnu89 -DANDROID_VERSION=990000 -mgeneral-regs-only -fno-pic -mpc-relative-literal-loads -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-int-in-bool-context -fno-PIE -O2 -Wno-maybe-uninitialized -Wno-unused-variable -Wno-unused-function --param=allow-store-data-races=0 --param=allow-store-data-races=0 -Wframe-larger-than=2048 -fno-stack-protector -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -fno-var-tracking-assignments -Wdeclaration-after-statement -Wno-pointer-sign -fno-strict-overflow -fno-stack-check -fconserve-stack -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -DCC_HAVE_ASM_GOTO -pipe -D'pr_fmt(fmt)=KBUILD_MODNAME ": " fmt' -Wframe-larger-than=2048 -I./net/wireguard/crypto/include -DCONFIG_ZINC_ARCH_ARM64 -include ./net/wireguard/compat/compat.h -I./net/wireguard/compat/ptr_ring/include -I./net/wireguard/compat/skb_array/include -I./net/wireguard/compat/siphash/include -I./net/wireguard/compat/dst_cache/include -I./net/wireguard/compat/simd-asm/include -I./net/wireguard/compat/simd/include -DCOMPAT_CANNOT_USE_DEV_CNF -DHZ_TO_USEC_NUM=10000 -DHZ_TO_USEC_DEN=1 -I./net/wireguard/compat/dstmetadata/include  -mtune=cortex-a53 -mcpu=cortex-a53 -funsafe-math-optimizations  -D"KBUILD_STR(s)=#s" -D"KBUILD_BASENAME=KBUILD_STR(ratelimiter)"  -D"KBUILD_MODNAME=KBUILD_STR(wireguard)" -c -o net/wireguard/.tmp_ratelimiter.o net/wireguard/ratelimiter.c
+cmd_net/wireguard/ratelimiter.o := ccache ccache aarch64-none-linux-gnu-gcc -Wp,-MD,net/wireguard/.ratelimiter.o.d -nostdinc -isystem /usr/bin/../lib/gcc/aarch64-none-linux-gnu/9.2.1/include -DCOMPAT_VERSION=3 -DCOMPAT_PATCHLEVEL=18 -DCOMPAT_SUBLEVEL=140 -I./net/wireguard/compat/version -I./arch/arm64/include -Iarch/arm64/include/generated  -Iinclude -I./arch/arm64/include/uapi -Iarch/arm64/include/generated/uapi -I./include/uapi -Iinclude/generated/uapi -include ./include/linux/kconfig.h -D__KERNEL__ -mlittle-endian -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs -w -fno-strict-aliasing -fno-common -Wno-format-security -std=gnu89 -DANDROID_VERSION=990000 -mgeneral-regs-only -fno-pic -mpc-relative-literal-loads -fno-delete-null-pointer-checks -Wno-frame-address -Wno-format-truncation -Wno-format-overflow -Wno-int-in-bool-context -Wno-attribute-alias -fno-PIE -O2 -Wno-maybe-uninitialized -Wno-unused-variable -Wno-unused-function --param=allow-store-data-races=0 --param=allow-store-data-races=0 -Wframe-larger-than=2048 -fno-stack-protector -Wno-unused-but-set-variable -Wno-unused-const-variable -fno-omit-frame-pointer -fno-optimize-sibling-calls -fno-var-tracking-assignments -Wdeclaration-after-statement -Wno-pointer-sign -Wno-stringop-truncation -fno-strict-overflow -fno-stack-check -fconserve-stack -Werror=implicit-int -Werror=strict-prototypes -Werror=date-time -DCC_HAVE_ASM_GOTO -pipe -D'pr_fmt(fmt)=KBUILD_MODNAME ": " fmt' -Wframe-larger-than=2048 -I./net/wireguard/crypto/include -DCONFIG_ZINC_ARCH_ARM64 -include ./net/wireguard/compat/compat.h -I./net/wireguard/compat/ptr_ring/include -I./net/wireguard/compat/skb_array/include -I./net/wireguard/compat/siphash/include -I./net/wireguard/compat/dst_cache/include -I./net/wireguard/compat/simd-asm/include -I./net/wireguard/compat/simd/include -DCOMPAT_CANNOT_USE_DEV_CNF -DHZ_TO_USEC_NUM=10000 -DHZ_TO_USEC_DEN=1 -I./net/wireguard/compat/dstmetadata/include  -mtune=cortex-a53 -mcpu=cortex-a53 -funsafe-math-optimizations  -D"KBUILD_STR(s)=#s" -D"KBUILD_BASENAME=KBUILD_STR(ratelimiter)"  -D"KBUILD_MODNAME=KBUILD_STR(wireguard)" -c -o net/wireguard/.tmp_ratelimiter.o net/wireguard/ratelimiter.c
 
 source_net/wireguard/ratelimiter.o := net/wireguard/ratelimiter.c
 
@@ -236,6 +236,7 @@ deps_net/wireguard/ratelimiter.o := \
     $(wildcard include/config/exynos/snapshot/pstore.h) \
     $(wildcard include/config/exynos/snapshot/crash/key.h) \
     $(wildcard include/config/exynos/snapshot/sfrdump.h) \
+  include/linux/exynos-ss-soc.h \
   include/linux/bottom_half.h \
   include/linux/preempt_mask.h \
   include/linux/spinlock_types.h \
@@ -880,13 +881,6 @@ deps_net/wireguard/ratelimiter.o := \
   include/uapi/linux/netfilter.h \
   include/net/netns/x_tables.h \
     $(wildcard include/config/bridge/nf/ebtables.h) \
-  include/net/netns/conntrack.h \
-    $(wildcard include/config/nf/conntrack/proc/compat.h) \
-    $(wildcard include/config/nf/conntrack/events.h) \
-    $(wildcard include/config/nf/conntrack/labels.h) \
-  include/linux/list_nulls.h \
-  include/linux/netfilter/nf_conntrack_tcp.h \
-  include/uapi/linux/netfilter/nf_conntrack_tcp.h \
   include/net/netns/nftables.h \
   include/net/netns/xfrm.h \
   include/uapi/linux/xfrm.h \
@@ -956,6 +950,7 @@ deps_net/wireguard/ratelimiter.o := \
   include/net/sock.h \
     $(wildcard include/config/net.h) \
     $(wildcard include/config/inet.h) \
+  include/linux/list_nulls.h \
   include/linux/uaccess.h \
   include/linux/memcontrol.h \
     $(wildcard include/config/memcg/swap.h) \
@@ -1040,37 +1035,6 @@ deps_net/wireguard/ratelimiter.o := \
   include/net/icmp.h \
   include/linux/icmp.h \
   include/uapi/linux/icmp.h \
-  include/net/netfilter/nf_conntrack.h \
-    $(wildcard include/config/netfilter/debug.h) \
-    $(wildcard include/config/nf/conntrack/mark.h) \
-    $(wildcard include/config/nf/conntrack/secmark.h) \
-  include/linux/netfilter/nf_conntrack_common.h \
-  include/uapi/linux/netfilter/nf_conntrack_common.h \
-  include/linux/netfilter/nf_conntrack_dccp.h \
-  include/net/netfilter/nf_conntrack_tuple.h \
-  include/linux/netfilter/x_tables.h \
-  include/uapi/linux/netfilter/x_tables.h \
-  include/linux/netfilter_ipv4.h \
-  include/uapi/linux/netfilter_ipv4.h \
-  include/net/compat.h \
-  include/uapi/linux/netfilter/nf_conntrack_tuple_common.h \
-  include/uapi/linux/netfilter/nf_conntrack_sctp.h \
-  include/linux/netfilter/nf_conntrack_proto_gre.h \
-  include/net/netfilter/ipv6/nf_conntrack_icmpv6.h \
-  include/net/netfilter/ipv4/nf_conntrack_ipv4.h \
-  include/net/netfilter/ipv6/nf_conntrack_ipv6.h \
-  include/net/netfilter/nf_nat_core.h \
-  include/net/netfilter/nf_nat.h \
-    $(wildcard include/config/nf/nat/pptp.h) \
-    $(wildcard include/config/nf/nat/masquerade/ipv4.h) \
-    $(wildcard include/config/nf/nat/masquerade/ipv6.h) \
-  include/uapi/linux/netfilter/nf_nat.h \
-  include/linux/netfilter/nf_conntrack_pptp.h \
-  include/net/netfilter/nf_conntrack_extend.h \
-    $(wildcard include/config/nf/conntrack/zones.h) \
-    $(wildcard include/config/nf/conntrack/timestamp.h) \
-    $(wildcard include/config/nf/conntrack/timeout.h) \
-    $(wildcard include/config/netfilter/synproxy.h) \
   include/net/sch_generic.h \
   include/uapi/linux/pkt_sched.h \
   include/uapi/linux/pkt_cls.h \

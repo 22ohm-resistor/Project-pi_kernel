@@ -40,7 +40,12 @@
 #include <linux/inet.h>
 #include <linux/sched.h>
 #include <linux/string.h>
+#ifdef CONFIG_NF_CONNTRACK
 #include <net/netfilter/nf_conntrack.h>
+#else
+#define PROCESS_NAME_LEN_NAP 256
+#define DOMAIN_NAME_LEN_NAP 256
+#endif
 
 #define isIpv4AddressEqualsNull(srcaddr, dstaddr) ((((strcmp(srcaddr, "0.0.0.0")) || (strcmp(dstaddr, "0.0.0.0"))) == 0) ? 1 : 0)
 #define isIpv6AddressEqualsNull(srcaddr, dstaddr) ((((strcmp(srcaddr, "0000:0000:0000:0000:0000:0000:0000:0000")) || (strcmp(dstaddr, "0000:0000:0000:0000:0000:0000:0000:0000"))) == 0) ? 1 : 0)
