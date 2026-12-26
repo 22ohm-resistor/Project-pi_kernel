@@ -383,7 +383,7 @@ static void *arm_exynos_dma_mcode_alloc(struct device *dev, size_t size,
 	if (!*handle)
 		return NULL;
 
-	addr = ioremap(*handle, size);
+	addr = ioremap_wc(*handle, size);
 
 	return addr;
 }
